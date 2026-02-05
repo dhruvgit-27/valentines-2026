@@ -1,0 +1,1188 @@
+/* ==================== RESET & BASE ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pink-primary: #ff69b4;
+    --pink-secondary: #ff1493;
+    --pink-light: #ffc0cb;
+    --purple-primary: #667eea;
+    --purple-secondary: #764ba2;
+    --red-angry: #8b0000;
+    --red-dark: #4a0e0e;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==================== LANDING PAGE BACKGROUND ==================== */
+body[data-page="landing"] {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+}
+
+body[data-page="yes"] {
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 50%, #ff9a9e 100%);
+}
+
+body[data-page="anger"] {
+    background: linear-gradient(135deg, #2c1810 0%, #4a0e0e 50%, #8b0000 100%);
+}
+
+/* ==================== ANIMATED BLOB BACKGROUNDS ==================== */
+.blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.4;
+    animation: blobFloat 10s ease-in-out infinite;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.blob-1 {
+    width: clamp(200px, 30vw, 350px);
+    height: clamp(200px, 30vw, 350px);
+    background: rgba(255, 105, 180, 0.6);
+    top: 10%;
+    left: 5%;
+    animation-delay: 0s;
+}
+
+.blob-2 {
+    width: clamp(250px, 35vw, 450px);
+    height: clamp(250px, 35vw, 450px);
+    background: rgba(255, 182, 193, 0.6);
+    bottom: 10%;
+    right: 5%;
+    animation-delay: 3s;
+}
+
+.blob-3 {
+    width: clamp(180px, 25vw, 300px);
+    height: clamp(180px, 25vw, 300px);
+    background: rgba(255, 20, 147, 0.5);
+    top: 50%;
+    left: 50%;
+    animation-delay: 6s;
+}
+
+body[data-page="yes"] .blob-1 {
+    background: rgba(255, 23, 68, 0.5);
+}
+
+body[data-page="yes"] .blob-2 {
+    background: rgba(255, 107, 136, 0.5);
+}
+
+body[data-page="yes"] .blob-3 {
+    background: rgba(255, 192, 203, 0.5);
+}
+
+@keyframes blobFloat {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+    }
+    33% {
+        transform: translate(40px, -40px) scale(1.15);
+    }
+    66% {
+        transform: translate(-30px, 30px) scale(0.9);
+    }
+}
+
+/* ==================== SPARKLE CANVAS ==================== */
+#sparkleCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* ==================== FLOATING HEARTS ==================== */
+.hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.floating-heart {
+    position: absolute;
+    font-size: clamp(16px, 2vw, 24px);
+    opacity: 0;
+    animation: heartRise 8s ease-in infinite;
+    pointer-events: none;
+}
+
+@keyframes heartRise {
+    0% {
+        opacity: 0;
+        transform: translateY(0) rotate(0deg) scale(0.8);
+    }
+    10% {
+        opacity: 0.9;
+    }
+    90% {
+        opacity: 0.9;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-120vh) rotate(360deg) scale(1.2);
+    }
+}
+
+/* ==================== PAGE CONTAINER ==================== */
+.page-container {
+    position: relative;
+    z-index: 10;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(20px, 4vw, 40px);
+}
+
+/* ==================== GLASS CARD ==================== */
+.card {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: clamp(20px, 3vw, 40px);
+    padding: clamp(30px, 5vw, 60px) clamp(25px, 4vw, 50px);
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        0 0 60px rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    text-align: center;
+    max-width: 650px;
+    width: 100%;
+    animation: cardFadeIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes cardFadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ==================== SHINE TEXT EFFECT ==================== */
+.shine-container {
+    position: relative;
+    display: inline-block;
+    margin-bottom: clamp(15px, 2vw, 25px);
+}
+
+.main-title {
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+    color: #fff;
+    font-weight: 900;
+    text-shadow: 
+        2px 2px 15px rgba(255, 105, 180, 0.6),
+        0 0 30px rgba(255, 105, 180, 0.4),
+        0 0 50px rgba(255, 105, 180, 0.2);
+    position: relative;
+    background: linear-gradient(90deg, 
+        rgba(255,255,255,0.8) 0%, 
+        rgba(255,255,255,1) 40%, 
+        rgba(255,255,255,1) 60%, 
+        rgba(255,255,255,0.8) 100%
+    );
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shineMove 4s linear infinite;
+}
+
+@keyframes shineMove {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+/* ==================== SPARKLE DIVIDER ==================== */
+.sparkle-divider {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    margin: clamp(15px, 2.5vw, 25px) 0;
+    display: flex;
+    gap: clamp(10px, 2vw, 20px);
+    justify-content: center;
+    align-items: center;
+}
+
+.sparkle {
+    display: inline-block;
+    animation: sparkleRotate 2s ease-in-out infinite;
+}
+
+.sparkle:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.sparkle:nth-child(2) {
+    animation-delay: 0.3s;
+}
+
+.sparkle:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+@keyframes sparkleRotate {
+    0%, 100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.3) rotate(180deg);
+        opacity: 0.7;
+    }
+}
+
+/* ==================== QUESTION & FUNNY LINE ==================== */
+.question {
+    font-size: clamp(1.3rem, 3.5vw, 2rem);
+    color: #fff;
+    font-weight: 600;
+    margin-bottom: clamp(15px, 2vw, 20px);
+    text-shadow: 1px 1px 8px rgba(0, 0, 0, 0.3);
+    line-height: 1.4;
+}
+
+.funny-line {
+    font-size: clamp(1rem, 2.2vw, 1.3rem);
+    color: rgba(255, 255, 255, 0.95);
+    font-weight: 500;
+    margin-bottom: clamp(25px, 4vw, 40px);
+    line-height: 1.6;
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.2);
+}
+
+.sub-funny {
+    font-size: clamp(0.85rem, 2vw, 1.05rem);
+    opacity: 0.85;
+    font-style: italic;
+}
+
+/* ==================== BUTTONS ==================== */
+.button-container {
+    display: flex;
+    gap: clamp(15px, 3vw, 25px);
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: clamp(20px, 3vw, 30px);
+}
+
+.btn {
+    position: relative;
+    padding: clamp(12px, 2vw, 18px) clamp(30px, 5vw, 50px);
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    font-weight: 700;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 
+        0 6px 20px rgba(0, 0, 0, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    gap: clamp(8px, 1.5vw, 12px);
+    text-decoration: none;
+    color: white;
+}
+
+.btn-yes {
+    background: linear-gradient(135deg, #ff6b9d 0%, #c94b8b 100%);
+    animation: btnGlow 2s ease-in-out infinite;
+}
+
+.btn-yes::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent, 
+        rgba(255, 255, 255, 0.3), 
+        transparent
+    );
+    transition: left 0.5s;
+}
+
+.btn-yes:hover::before {
+    left: 100%;
+}
+
+.btn-yes:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 
+        0 10px 30px rgba(255, 107, 157, 0.4),
+        0 0 40px rgba(255, 107, 157, 0.3);
+}
+
+.btn-yes:active {
+    transform: translateY(-2px) scale(1.02);
+}
+
+@keyframes btnGlow {
+    0%, 100% {
+        box-shadow: 
+            0 6px 20px rgba(255, 107, 157, 0.3),
+            0 0 20px rgba(255, 107, 157, 0.2);
+    }
+    50% {
+        box-shadow: 
+            0 8px 30px rgba(255, 107, 157, 0.5),
+            0 0 40px rgba(255, 107, 157, 0.4);
+    }
+}
+
+.btn-no {
+    background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%);
+    transition: all 0.15s ease;
+}
+
+.btn-no:hover {
+    transform: scale(1.03);
+    box-shadow: 0 8px 25px rgba(149, 165, 166, 0.4);
+}
+
+.btn-icon {
+    font-size: clamp(1.2rem, 2.8vw, 1.8rem);
+    animation: heartBeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartBeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    10%, 30% {
+        transform: scale(1.2);
+    }
+    20%, 40% {
+        transform: scale(1);
+    }
+}
+
+.btn-text {
+    position: relative;
+    z-index: 1;
+}
+
+/* ==================== ATTEMPT COUNTER ==================== */
+.attempt-counter {
+    margin-top: clamp(15px, 2.5vw, 25px);
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 600;
+    min-height: 1.5em;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* ==================== YES PAGE STYLES ==================== */
+.celebration-card {
+    animation: celebrationPop 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes celebrationPop {
+    0% {
+        transform: scale(0) rotate(-10deg);
+        opacity: 0;
+    }
+    60% {
+        transform: scale(1.1) rotate(5deg);
+    }
+    100% {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+    }
+}
+
+.celebration-title {
+    font-size: clamp(2rem, 5vw, 3rem);
+    color: #d81b60;
+    font-weight: 800;
+    margin-bottom: clamp(20px, 3vw, 35px);
+    text-shadow: 
+        2px 2px 10px rgba(216, 27, 96, 0.3),
+        0 0 20px rgba(216, 27, 96, 0.2);
+    animation: titlePulse 2s ease-in-out infinite;
+}
+
+@keyframes titlePulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.02);
+    }
+}
+
+/* ==================== ROSE SVG ANIMATION ==================== */
+.rose-container {
+    margin: clamp(20px, 3vw, 35px) auto;
+    width: clamp(150px, 25vw, 220px);
+    height: clamp(200px, 30vw, 300px);
+    animation: roseGrow 1.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    transform-origin: bottom center;
+}
+
+@keyframes roseGrow {
+    0% {
+        transform: scale(0) translateY(50px);
+        opacity: 0;
+    }
+    60% {
+        transform: scale(1.15) translateY(0);
+    }
+    100% {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+    }
+}
+
+.rose-svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 5px 15px rgba(255, 23, 68, 0.3));
+    animation: roseSway 4s ease-in-out infinite;
+}
+
+@keyframes roseSway {
+    0%, 100% {
+        transform: rotate(-3deg);
+    }
+    50% {
+        transform: rotate(3deg);
+    }
+}
+
+.rose-bloom {
+    animation: bloomReveal 2s ease-out 0.8s forwards;
+    transform-origin: center;
+    opacity: 0;
+}
+
+@keyframes bloomReveal {
+    0% {
+        transform: scale(0) rotate(-90deg);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+    }
+}
+
+.petal {
+    animation: petalBreath 3s ease-in-out infinite;
+}
+
+.petal:nth-child(1) { animation-delay: 0s; }
+.petal:nth-child(2) { animation-delay: 0.1s; }
+.petal:nth-child(3) { animation-delay: 0.2s; }
+.petal:nth-child(4) { animation-delay: 0.3s; }
+.petal:nth-child(5) { animation-delay: 0.4s; }
+.petal:nth-child(6) { animation-delay: 0.5s; }
+
+@keyframes petalBreath {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.03);
+    }
+}
+
+.leaf {
+    animation: leafWave 3s ease-in-out infinite;
+}
+
+.leaf-1 { animation-delay: 0s; }
+.leaf-2 { animation-delay: 0.8s; }
+
+@keyframes leafWave {
+    0%, 100% {
+        transform: rotate(-35deg) scale(1);
+    }
+    50% {
+        transform: rotate(-40deg) scale(1.05);
+    }
+}
+
+/* ==================== FALLING PETALS ==================== */
+.petals-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+    overflow: hidden;
+}
+
+.falling-petal {
+    position: absolute;
+    width: clamp(8px, 1.5vw, 15px);
+    height: clamp(12px, 2vw, 20px);
+    background: radial-gradient(ellipse at center, #ff6b88 0%, #ff1744 100%);
+    border-radius: 50% 50% 50% 0;
+    opacity: 0.7;
+    animation: petalFall linear infinite;
+    transform-origin: center;
+}
+
+@keyframes petalFall {
+    0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.7;
+    }
+    90% {
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* ==================== MESSAGE CARD & TYPEWRITER ==================== */
+.message-card {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: clamp(15px, 2.5vw, 25px);
+    padding: clamp(25px, 4vw, 40px);
+    margin: clamp(25px, 3vw, 35px) 0;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 
+        0 4px 15px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    position: relative;
+    min-height: clamp(200px, 25vw, 280px);
+}
+
+.love-message {
+    font-size: clamp(1rem, 2.3vw, 1.25rem);
+    color: #5d1a47;
+    line-height: 1.9;
+    font-weight: 500;
+    text-align: left;
+    white-space: pre-wrap;
+}
+
+.typing-cursor {
+    display: inline-block;
+    color: #d81b60;
+    font-weight: bold;
+    font-size: clamp(1rem, 2.3vw, 1.25rem);
+    animation: blink 0.8s step-end infinite;
+    margin-left: 2px;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.btn-back {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    margin-top: clamp(20px, 3vw, 30px);
+}
+
+.btn-back:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 
+        0 10px 30px rgba(102, 126, 234, 0.4),
+        0 0 40px rgba(102, 126, 234, 0.3);
+}
+
+/* ==================== ANGER PAGE STYLES ==================== */
+.angry-bg-animated {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 50%, 
+        rgba(255, 0, 0, 0.15) 0%, 
+        transparent 70%
+    );
+    animation: angryPulse 2s ease-in-out infinite;
+    z-index: 0;
+}
+
+@keyframes angryPulse {
+    0%, 100% {
+        opacity: 0.4;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1.05);
+    }
+}
+
+/* ==================== SMOKE EFFECT ==================== */
+.smoke-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.smoke {
+    position: absolute;
+    width: clamp(100px, 15vw, 200px);
+    height: clamp(100px, 15vw, 200px);
+    background: radial-gradient(circle, rgba(50, 20, 20, 0.4) 0%, transparent 70%);
+    border-radius: 50%;
+    filter: blur(30px);
+    animation: smokeRise 8s ease-in-out infinite;
+}
+
+.smoke-1 {
+    left: 10%;
+    bottom: -100px;
+    animation-delay: 0s;
+}
+
+.smoke-2 {
+    left: 50%;
+    bottom: -100px;
+    animation-delay: 2s;
+}
+
+.smoke-3 {
+    right: 10%;
+    bottom: -100px;
+    animation-delay: 4s;
+}
+
+@keyframes smokeRise {
+    0% {
+        transform: translateY(0) scale(0.8);
+        opacity: 0;
+    }
+    20% {
+        opacity: 0.6;
+    }
+    80% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(-100vh) scale(1.5);
+        opacity: 0;
+    }
+}
+
+.anger-card {
+    background: rgba(40, 10, 10, 0.75);
+    border: 2px solid rgba(255, 0, 0, 0.4);
+}
+
+.shake-card {
+    animation: cardShake 0.6s ease-in-out;
+}
+
+@keyframes cardShake {
+    0%, 100% {
+        transform: translateX(0) rotate(0);
+    }
+    10%, 30%, 50%, 70%, 90% {
+        transform: translateX(-8px) rotate(-1deg);
+    }
+    20%, 40%, 60%, 80% {
+        transform: translateX(8px) rotate(1deg);
+    }
+}
+
+/* ==================== ANGRY BOY SVG ==================== */
+.angry-boy-container {
+    margin: 0 auto clamp(20px, 3vw, 35px);
+    width: clamp(140px, 22vw, 200px);
+    height: clamp(200px, 30vw, 280px);
+}
+
+.angry-boy-svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.4));
+}
+
+.steam-group {
+    animation: steamPuff 2s ease-in-out infinite;
+}
+
+.steam-left {
+    animation-delay: 0s;
+}
+
+.steam-right {
+    animation-delay: 0.5s;
+}
+
+@keyframes steamPuff {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+        opacity: 0;
+    }
+    50% {
+        transform: translateY(-15px) scale(1.3);
+        opacity: 0.7;
+    }
+}
+
+.eyebrow-left,
+.eyebrow-right {
+    animation: eyebrowTwitch 3s ease-in-out infinite;
+}
+
+@keyframes eyebrowTwitch {
+    0%, 90%, 100% {
+        transform: translateY(0);
+    }
+    95% {
+        transform: translateY(-2px);
+    }
+}
+
+.angry-pupil-left,
+.angry-pupil-right {
+    animation: pupilDart 4s ease-in-out infinite;
+}
+
+@keyframes pupilDart {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-2px);
+    }
+    75% {
+        transform: translateX(2px);
+    }
+}
+
+.anger-title {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    color: #ff4444;
+    font-weight: 900;
+    margin: clamp(20px, 3vw, 35px) 0;
+    text-shadow: 
+        3px 3px 15px rgba(255, 0, 0, 0.5),
+        0 0 30px rgba(255, 0, 0, 0.3);
+    animation: angerShakeText 0.5s ease-in-out infinite;
+    letter-spacing: 2px;
+}
+
+@keyframes angerShakeText {
+    0%, 100% {
+        transform: translateX(0) rotate(0);
+    }
+    25% {
+        transform: translateX(-3px) rotate(-0.5deg);
+    }
+    75% {
+        transform: translateX(3px) rotate(0.5deg);
+    }
+}
+
+.btn-back-angry {
+    background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    margin-top: clamp(15px, 2.5vw, 25px);
+    animation: btnAngerGlow 2s ease-in-out infinite;
+}
+
+.btn-back-angry:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 
+        0 10px 30px rgba(255, 68, 68, 0.5),
+        0 0 40px rgba(255, 68, 68, 0.4);
+}
+
+@keyframes btnAngerGlow {
+    0%, 100% {
+        box-shadow: 0 6px 20px rgba(255, 68, 68, 0.3);
+    }
+    50% {
+        box-shadow: 0 8px 30px rgba(255, 68, 68, 0.6);
+    }
+}
+
+.disclaimer {
+    margin-top: clamp(12px, 2vw, 18px);
+    font-size: clamp(0.85rem, 1.8vw, 1.05rem);
+    color: rgba(255, 170, 170, 0.9);
+    font-style: italic;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* ==================== RESPONSIVE TWEAKS ==================== */
+@media (max-width: 768px) {
+    .button-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .btn {
+        min-width: clamp(200px, 60vw, 300px);
+    }
+}
+
+@media (max-width: 480px) {
+    .card {
+        padding: clamp(25px, 5vw, 35px) clamp(20px, 4vw, 30px);
+    }
+    
+    .funny-line {
+        margin-bottom: clamp(20px, 3vw, 30px);
+    }
+}
+
+/* ==================== ACCESSIBILITY ==================== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ==================== BOY CHARACTER ADDON START ==================== */
+
+/* Landing Page Boy */
+.boy-character-landing {
+    position: fixed;
+    left: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 15;
+    width: clamp(120px, 15vw, 180px);
+    height: auto;
+}
+
+.boy-svg {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 4px 15px rgba(0, 0, 0, 0.2));
+    animation: boyBreathe 3s ease-in-out infinite;
+}
+
+@keyframes boyBreathe {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-5px) scale(1.02);
+    }
+}
+
+/* Boy blinking animation */
+.boy-blink {
+    animation: boyBlinkAnim 4s ease-in-out infinite;
+}
+
+@keyframes boyBlinkAnim {
+    0%, 46%, 50%, 100% {
+        ry: 0;
+    }
+    48% {
+        ry: 7;
+    }
+}
+
+/* Speech Bubble */
+.speech-bubble {
+    position: absolute;
+    top: -20px;
+    right: -140px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 105, 180, 0.6);
+    border-radius: 18px;
+    padding: 12px 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    animation: bubbleFloat 2s ease-in-out infinite;
+    min-width: 180px;
+}
+
+.speech-bubble p {
+    margin: 0;
+    font-size: clamp(0.85rem, 1.8vw, 1rem);
+    color: #c94b8b;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.bubble-tail {
+    position: absolute;
+    left: -12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-right: 12px solid rgba(255, 255, 255, 0.95);
+}
+
+@keyframes bubbleFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* Floating hearts near boy */
+.boy-hearts {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.boy-heart {
+    position: absolute;
+    font-size: clamp(14px, 2vw, 20px);
+    animation: boyHeartFloat 3s ease-in-out infinite;
+    opacity: 0.8;
+}
+
+.boy-heart-1 {
+    top: 10%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.boy-heart-2 {
+    top: 30%;
+    right: 5%;
+    animation-delay: 1s;
+}
+
+.boy-heart-3 {
+    bottom: 20%;
+    left: 15%;
+    animation-delay: 2s;
+}
+
+@keyframes boyHeartFloat {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+        opacity: 0.6;
+    }
+    50% {
+        transform: translateY(-15px) scale(1.2);
+        opacity: 1;
+    }
+}
+
+/* Yes Page Happy Boy */
+.boy-character-yes {
+    position: absolute;
+    left: 5%;
+    top: 15%;
+    z-index: 15;
+    width: clamp(100px, 12vw, 150px);
+    height: auto;
+    animation: boyEnterYes 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes boyEnterYes {
+    0% {
+        transform: translateX(-100px) scale(0.5);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(0) scale(1);
+        opacity: 1;
+    }
+}
+
+.boy-svg-happy {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 4px 15px rgba(255, 107, 136, 0.3));
+}
+
+.boy-body-happy {
+    animation: boyHappyBounce 0.6s ease-in-out 1.2s forwards;
+}
+
+@keyframes boyHappyBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-3px);
+    }
+}
+
+.boy-head-happy {
+    animation: boyHeadNod 0.8s ease-in-out 1.5s 2;
+}
+
+@keyframes boyHeadNod {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    50% {
+        transform: rotate(5deg);
+    }
+}
+
+/* Presenting arm animation */
+.boy-arm-present {
+    animation: armPresent 1.2s ease-out 1.8s forwards;
+    transform-origin: center;
+}
+
+@keyframes armPresent {
+    0% {
+        transform: rotate(-35deg);
+    }
+    50% {
+        transform: rotate(-50deg);
+    }
+    100% {
+        transform: rotate(-40deg);
+    }
+}
+
+.boy-hand-present {
+    animation: handWave 0.5s ease-in-out 2s 3;
+}
+
+@keyframes handWave {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+/* Celebration heart pop */
+.boy-celebration-heart {
+    position: absolute;
+    top: 20%;
+    right: -20px;
+    font-size: clamp(24px, 4vw, 36px);
+    animation: celebrationHeartPop 1s ease-out 2.2s forwards;
+    opacity: 0;
+    pointer-events: none;
+}
+
+@keyframes celebrationHeartPop {
+    0% {
+        transform: scale(0) rotate(0deg);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.5) rotate(180deg);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1) rotate(360deg) translateY(-30px);
+        opacity: 0;
+    }
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+    .boy-character-landing {
+        left: 50%;
+        top: 10%;
+        transform: translateX(-50%);
+        width: clamp(100px, 20vw, 140px);
+    }
+    
+    .speech-bubble {
+        right: auto;
+        left: 50%;
+        top: auto;
+        bottom: -80px;
+        transform: translateX(-50%);
+        min-width: 160px;
+    }
+    
+    .bubble-tail {
+        left: 50%;
+        top: -10px;
+        transform: translateX(-50%) rotate(90deg);
+        border-right: 12px solid rgba(255, 255, 255, 0.95);
+    }
+    
+    .boy-character-yes {
+        left: 50%;
+        top: 5%;
+        transform: translateX(-50%);
+        width: clamp(90px, 18vw, 120px);
+    }
+}
+
+@media (max-width: 480px) {
+    .boy-character-landing {
+        width: clamp(90px, 25vw, 120px);
+    }
+    
+    .speech-bubble {
+        min-width: 140px;
+        padding: 10px 12px;
+        bottom: -75px;
+    }
+    
+    .speech-bubble p {
+        font-size: clamp(0.75rem, 2vw, 0.9rem);
+    }
+}
+
+/* ==================== BOY CHARACTER ADDON END ==================== */

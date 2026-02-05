@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Viewport locked properly -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>HOW DARE YOU?! 😠</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Safety: prevent browser quirks -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+</head>
+
+<body data-page="anger">
+
+    <!-- HARD WRAPPER to prevent overflow -->
+    <div class="viewport-lock">
+
+        <!-- Dark angry background -->
+        <div class="angry-bg-animated"></div>
+        
+        <!-- Smoke effect -->
+        <div class="smoke-container">
+            <div class="smoke smoke-1"></div>
+            <div class="smoke smoke-2"></div>
+            <div class="smoke smoke-3"></div>
+        </div>
+        
+        <!-- Main content -->
+        <div class="page-container">
+            <div class="card anger-card shake-card">
+
+                <!-- Angry boy SVG illustration -->
+                <div class="angry-boy-container">
+                    <svg
+                        class="angry-boy-svg"
+                        viewBox="0 0 200 280"
+                        xmlns="http://www.w3.org/2000/svg"
+                        preserveAspectRatio="xMidYMid meet"
+                    >
+                        <!-- Head -->
+                        <circle cx="100" cy="80" r="45" fill="#ffdbac" stroke="#d4a574" stroke-width="3"/>
+                        
+                        <!-- Hair -->
+                        <path d="M55 65 Q55 35 75 30 Q85 28 95 32 Q105 28 115 30 Q135 35 145 65" 
+                              fill="#1a1a1a" 
+                              stroke="#000" 
+                              stroke-width="2"/>
+                        <ellipse cx="70" cy="50" rx="12" ry="18" fill="#1a1a1a"/>
+                        <ellipse cx="130" cy="50" rx="12" ry="18" fill="#1a1a1a"/>
+                        
+                        <!-- Angry eyebrows -->
+                        <path d="M72 68 L88 72" stroke="#2c1810" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M128 68 L112 72" stroke="#2c1810" stroke-width="5" stroke-linecap="round"/>
+                        
+                        <!-- Eyes -->
+                        <ellipse cx="80" cy="82" rx="8" ry="6" fill="#fff" stroke="#000" stroke-width="2"/>
+                        <ellipse cx="120" cy="82" rx="8" ry="6" fill="#fff" stroke="#000" stroke-width="2"/>
+                        <circle cx="80" cy="82" r="4" fill="#000"/>
+                        <circle cx="120" cy="82" r="4" fill="#000"/>
+                        
+                        <!-- Mouth -->
+                        <path d="M85 105 Q100 98 115 105" stroke="#2c1810" stroke-width="4" fill="none" stroke-linecap="round"/>
+                        
+                        <!-- Blush -->
+                        <circle cx="65" cy="92" r="8" fill="#ff4444" opacity="0.6"/>
+                        <circle cx="135" cy="92" r="8" fill="#ff4444" opacity="0.6"/>
+                        
+                        <!-- Steam -->
+                        <g>
+                            <ellipse cx="50" cy="45" rx="8" ry="12" fill="#ddd" opacity="0.7"/>
+                            <ellipse cx="48" cy="32" rx="6" ry="10" fill="#ddd" opacity="0.5"/>
+                            <ellipse cx="46" cy="20" rx="4" ry="8" fill="#ddd" opacity="0.3"/>
+                        </g>
+                        <g>
+                            <ellipse cx="150" cy="45" rx="8" ry="12" fill="#ddd" opacity="0.7"/>
+                            <ellipse cx="152" cy="32" rx="6" ry="10" fill="#ddd" opacity="0.5"/>
+                            <ellipse cx="154" cy="20" rx="4" ry="8" fill="#ddd" opacity="0.3"/>
+                        </g>
+                        
+                        <!-- Neck -->
+                        <rect x="85" y="120" width="30" height="15" fill="#ffdbac" stroke="#d4a574" stroke-width="2"/>
+                        
+                        <!-- Body -->
+                        <rect x="60" y="135" width="80" height="90" fill="#2c3e50" stroke="#1a252f" stroke-width="3" rx="10"/>
+                        <line x1="100" y1="135" x2="100" y2="225" stroke="#1a252f" stroke-width="2"/>
+                        
+                        <!-- Arms -->
+                        <rect x="42" y="145" width="20" height="65" fill="#ffdbac" stroke="#d4a574" stroke-width="2" rx="10" transform="rotate(-35 52 145)"/>
+                        <rect x="138" y="145" width="20" height="65" fill="#ffdbac" stroke="#d4a574" stroke-width="2" rx="10" transform="rotate(35 148 145)"/>
+                        
+                        <!-- Hands -->
+                        <circle cx="68" cy="175" r="12" fill="#ffdbac" stroke="#d4a574" stroke-width="2"/>
+                        <circle cx="132" cy="175" r="12" fill="#ffdbac" stroke="#d4a574" stroke-width="2"/>
+                        
+                        <!-- Legs -->
+                        <rect x="70" y="225" width="25" height="50" fill="#34495e" rx="8"/>
+                        <rect x="105" y="225" width="25" height="50" fill="#34495e" rx="8"/>
+                        
+                        <!-- Shoes -->
+                        <ellipse cx="82" cy="275" rx="15" ry="8" fill="#1a1a1a"/>
+                        <ellipse cx="117" cy="275" rx="15" ry="8" fill="#1a1a1a"/>
+                    </svg>
+                </div>
+                
+                <h1 class="anger-title">HOW DARE YOU?</h1>
+                
+                <button onclick="window.location.href='index.html'" class="btn btn-back-angry">
+                    <span class="btn-text">Go back, dumbass</span>
+                </button>
+                
+                <p class="disclaimer">(Just kidding 😄)</p>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

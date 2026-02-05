@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentines 2026 💖</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="landing">
+    <!-- Animated background elements -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    
+    <!-- Sparkle particles -->
+    <canvas id="sparkleCanvas"></canvas>
+    
+    <!-- Floating hearts container -->
+    <div class="hearts-container"></div>
+
+    <!-- Boy Character (Landing) - ADDON START -->
+    <div class="boy-character-landing">
+        <svg class="boy-svg" viewBox="0 0 180 200" xmlns="http://www.w3.org/2000/svg">
+            <!-- Body -->
+            <ellipse cx="90" cy="140" rx="35" ry="45" fill="#4a90e2" class="boy-body"/>
+            
+            <!-- Neck -->
+            <rect x="80" y="110" width="20" height="12" fill="#ffdbac" rx="3"/>
+            
+            <!-- Head -->
+            <circle cx="90" cy="70" r="35" fill="#ffdbac" stroke="#d4a574" stroke-width="2" class="boy-head"/>
+            
+            <!-- Hair -->
+            <path d="M55 60 Q55 35 75 32 Q85 30 90 33 Q95 30 105 32 Q125 35 125 60 Z" 
+                  fill="#2c1810" stroke="#1a1010" stroke-width="1.5"/>
+            <ellipse cx="65" cy="50" rx="10" ry="15" fill="#2c1810"/>
+            <ellipse cx="115" cy="50" rx="10" ry="15" fill="#2c1810"/>
+            
+            <!-- Eyes (with blink animation) -->
+            <g class="boy-eyes">
+                <ellipse cx="78" cy="68" rx="6" ry="7" fill="#fff" stroke="#000" stroke-width="1.5"/>
+                <ellipse cx="102" cy="68" rx="6" ry="7" fill="#fff" stroke="#000" stroke-width="1.5"/>
+                <circle cx="78" cy="69" r="3.5" fill="#2c1810" class="boy-pupil-left"/>
+                <circle cx="102" cy="69" r="3.5" fill="#2c1810" class="boy-pupil-right"/>
+                <!-- Blink overlay -->
+                <ellipse cx="78" cy="68" rx="6" ry="0" fill="#ffdbac" stroke="#d4a574" stroke-width="1.5" class="boy-blink"/>
+                <ellipse cx="102" cy="68" rx="6" ry="0" fill="#ffdbac" stroke="#d4a574" stroke-width="1.5" class="boy-blink"/>
+            </g>
+            
+            <!-- Eyebrows -->
+            <path d="M72 62 Q78 60 84 62" stroke="#2c1810" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M96 62 Q102 60 108 62" stroke="#2c1810" stroke-width="2" fill="none" stroke-linecap="round"/>
+            
+            <!-- Smile -->
+            <path d="M80 82 Q90 88 100 82" stroke="#c94b8b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            
+            <!-- Blush -->
+            <ellipse cx="68" cy="78" rx="8" ry="5" fill="#ffb6c1" opacity="0.6"/>
+            <ellipse cx="112" cy="78" rx="8" ry="5" fill="#ffb6c1" opacity="0.6"/>
+            
+            <!-- Arms -->
+            <ellipse cx="60" cy="145" rx="12" ry="35" fill="#ffdbac" stroke="#d4a574" stroke-width="1.5" transform="rotate(-20 60 145)"/>
+            <ellipse cx="120" cy="145" rx="12" ry="35" fill="#ffdbac" stroke="#d4a574" stroke-width="1.5" transform="rotate(20 120 145)"/>
+            
+            <!-- Hands -->
+            <circle cx="55" cy="165" r="10" fill="#ffdbac" stroke="#d4a574" stroke-width="1.5"/>
+            <circle cx="125" cy="165" r="10" fill="#ffdbac" stroke="#d4a574" stroke-width="1.5"/>
+            
+            <!-- Legs -->
+            <rect x="70" y="180" width="18" height="15" fill="#2c3e50" rx="3"/>
+            <rect x="92" y="180" width="18" height="15" fill="#2c3e50" rx="3"/>
+        </svg>
+        
+        <!-- Speech Bubble -->
+        <div class="speech-bubble">
+            <p>Press YES na… I'm watching 😌💖</p>
+            <div class="bubble-tail"></div>
+        </div>
+        
+        <!-- Floating hearts near boy -->
+        <div class="boy-hearts">
+            <span class="boy-heart boy-heart-1">💕</span>
+            <span class="boy-heart boy-heart-2">💗</span>
+            <span class="boy-heart boy-heart-3">💖</span>
+        </div>
+    </div>
+    <!-- Boy Character (Landing) - ADDON END -->
+    
+    <!-- Main content -->
+    <div class="page-container">
+        <div class="card glass-card" id="mainCard">
+            <div class="shine-container">
+                <h1 class="main-title shine-text">Valentines 2026</h1>
+            </div>
+            
+            <div class="sparkle-divider">
+                <span class="sparkle">✨</span>
+                <span class="sparkle">💖</span>
+                <span class="sparkle">✨</span>
+            </div>
+            
+            <h2 class="question">Will you be my valentine, Hukum ji?</h2>
+            
+            <p class="funny-line">
+                Rule: You're only allowed to press YES 😌<br>
+                <span class="sub-funny">(The NO button is camera-shy and will run away!)</span>
+            </p>
+            
+            <div class="button-container">
+                <button id="yesBtn" class="btn btn-yes">
+                    <span class="btn-icon">💕</span>
+                    <span class="btn-text">YES</span>
+                    <span class="btn-sparkle"></span>
+                </button>
+                <button id="noBtn" class="btn btn-no">
+                    <span class="btn-text">NO</span>
+                </button>
+            </div>
+            
+            <div id="attemptCounter" class="attempt-counter"></div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
